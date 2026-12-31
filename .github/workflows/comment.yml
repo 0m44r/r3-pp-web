@@ -1,0 +1,18 @@
+name: comment
+on:
+  workflow_dispatch:
+    inputs:
+      number: {required: true}
+      body64: {required: true}
+permissions:
+  issues: write
+  pull-requests: write
+jobs:
+  c:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "$B" | base64 -d > /tmp/b.md && gh issue comment "$N" -R "$GITHUB_REPOSITORY" -F /tmp/b.md
+        env:
+          GH_TOKEN: ${{ github.token }}
+          N: ${{ inputs.number }}
+          B: ${{ inputs.body64 }}
